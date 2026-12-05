@@ -30,7 +30,7 @@
     text-decoration: none;
 }
 
-/* Standing.css styles every span as a block with padding: reset it here */
+/* The podium texts are spans stacked as blocks */
 .podium span { display: block; padding: 0; color: inherit; font-size: inherit; }
 
 .podium-crest {
