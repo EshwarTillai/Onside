@@ -1,4 +1,5 @@
 import type { Match, Team } from "../types/utils"
+import { POINTS_STAGES } from "./competitions"
 
 export type Result = 'W' | 'D' | 'L'
 
@@ -12,16 +13,20 @@ export function fromTeamSide(match: Match, teamId: number) {
     const opponent: Team = isHome ? match.awayTeam : match.homeTeam
     const goalsFor = isHome ? match.score.fullTime.home : match.score.fullTime.away
     const goalsAgainst = isHome ? match.score.fullTime.away : match.score.fullTime.home
+    // Knockout ties can end level and be decided on penalties: the API's winner field settles it
+    const onPenalties = match.score.duration === 'PENALTY_SHOOTOUT'
     let result: Result | null = null
-    if (goalsFor !== null && goalsAgainst !== null) {
+    if (onPenalties && match.score.winner) {
+        result = match.score.winner === (isHome ? 'HOME_TEAM' : 'AWAY_TEAM') ? 'W' : 'L'
+    } else if (goalsFor !== null && goalsAgainst !== null) {
         result = goalsFor > goalsAgainst ? 'W' : goalsFor < goalsAgainst ? 'L' : 'D'
     }
-    return { isHome, opponent, goalsFor, goalsAgainst, result }
+    return { isHome, opponent, goalsFor, goalsAgainst, result, onPenalties }
 }
 
 export interface CumulativeStat {
     game: number,          // 1-based, chronological order
-    matchday: number,
+    matchday: number | null,
     date: string,
     opponent: string,
     isHome: boolean,
@@ -33,9 +38,14 @@ export interface CumulativeStat {
     totalGoalsAgainst: number, // cumulative
 }
 
-// Running totals of points and goals over the played matches, oldest first
+// Matches that give league points: the whole season in a league, only the league phase in the Champions League
+export function isPointsMatch(match: Match) {
+    return POINTS_STAGES.includes(match.stage)
+}
+
+// Running totals of points and goals over the played points-giving matches, oldest first
 export function getCumulativeStats(history: Match[], teamId: number): CumulativeStat[] {
-    const played = [...history].sort((a, b) => a.utcDate.localeCompare(b.utcDate))
+    const played = history.filter(isPointsMatch).sort((a, b) => a.utcDate.localeCompare(b.utcDate))
     const stats: CumulativeStat[] = []
     let points = 0
     let totalGoalsFor = 0

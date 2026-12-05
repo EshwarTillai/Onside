@@ -1,3 +1,4 @@
+import { isSupportedCompetition } from "./_competitions.js";
 export const config = {
     runtime: "edge",  
 };
@@ -6,11 +7,10 @@ export default async function handler(request:Request):Promise<Response> {
     const base_url = "https://api.football-data.org"
     const id = searchParams.get('id')
     const competition = searchParams.get('competition')
-    const existingCompetition = ["PL","SA","PD","BL1", "FL1"]
     if (!id) {      
         return new Response(JSON.stringify({ error: "Missing team id" }), { status: 400, headers: { "Content-Type": "application/json" } })
     }
-    if (competition !== null && !existingCompetition.includes(competition)) {
+    if (competition !== null && !isSupportedCompetition(competition)) {
         return new Response(JSON.stringify({ error: "The given championship does not exist" }), { status: 404, headers: { "Content-Type": "application/json" } })
     }
     // Optional league filter: without it the API also returns cup / Champions League matches

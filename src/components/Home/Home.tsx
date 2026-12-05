@@ -38,11 +38,18 @@ export default function Home () {
             code:"FL1",
             img:"https://crests.football-data.org/FL1.png"
         },
+        {
+            id:'6',
+            name:"Champions League",
+            country:"Europe",
+            code:"CL",
+            img:"https://crests.football-data.org/CL.png"
+        },
     ]
 
     return (
         <div className='list-container'>
-            <h1>Major Leagues</h1>
+            <h1>Major Competitions</h1>
             <ul className="list-competition">
                 
                     {listLeague.map(ligue => 

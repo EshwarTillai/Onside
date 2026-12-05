@@ -1,12 +1,12 @@
+import { isSupportedCompetition } from "./_competitions.js";
 export const config = {
     runtime: "edge",  
 };
 export default async function  handler(request:Request):Promise<Response> {
     const {searchParams} = new URL(request.url, "http://localhost")
     const competition = searchParams.get("competition")
-    const existingCompetition = ["PL","SA","PD","BL1", "FL1"]
     const base_url = "https://api.football-data.org"
-    if(!existingCompetition.includes(competition ? competition : "")){
+    if(!isSupportedCompetition(competition)){
         return (new Response(JSON.stringify({error: "The given championship does not exist" }), {status: 404,  headers: { "Content-Type": "application/json" }} ))
 
     }

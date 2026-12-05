@@ -99,18 +99,51 @@
   font-size: 15px;
 }
 
-/* Qualification / relegation zone markers via left border on rank */
-.standing-grid tbody tr:nth-child(-n+4) {
-  box-shadow: inset 3px 0 0 var(--pitch);
+/* Zone markers (left border) and leader rank, set per row from the team's real position
+   (not the row order, which changes with sorting/search): see utils/competitions.ts */
+.standing-grid tbody tr.zone-qualify {
+  box-shadow: inset 3px 0 0 var(--zone-qualify);
 }
 
-.standing-grid tbody tr:nth-child(1) td:first-child {
+.standing-grid tbody tr.zone-playoff {
+  box-shadow: inset 3px 0 0 var(--zone-playoff);
+}
+
+.standing-grid tbody tr.zone-out {
+  box-shadow: inset 3px 0 0 var(--zone-out);
+}
+
+.standing-grid tbody tr.is-leader td:first-child {
   color: var(--gold);
 }
 
-.standing-grid tbody tr:nth-last-child(-n+3) {
-  box-shadow: inset 3px 0 0 var(--red);
+.zone-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  color: var(--text-dim);
 }
+
+.zone-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.zone-swatch {
+  display: inline-block;
+  width: 4px;
+  height: 16px;
+  border-radius: 2px;
+}
+
+.zone-swatch.zone-qualify { background: var(--zone-qualify); }
+.zone-swatch.zone-playoff { background: var(--zone-playoff); }
+.zone-swatch.zone-out { background: var(--zone-out); }
 
 /* Loading / error text near the table */
 span {
