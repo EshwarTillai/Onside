@@ -29,5 +29,10 @@ export const CHAMPIONS_LEAGUE: League & { logoAt: [number, number], logoAtSmallS
     logoAtSmallScreen: [-6.8, 46.4], // Bay of Biscay: the mobile frame is tighter, -11 would sit in its faded edge
 }
 
+// Competition codes the app has pages for (same list as api/_competitions.ts)
+export function isCompetitionCode(code: string): boolean {
+    return code === CHAMPIONS_LEAGUE.code || MAP_LEAGUES.some(league => league.code === code)
+}
+
 // Natural Earth map units outside the "Europe" continent that are UEFA members (or part of one)
 export const UEFA_OUTSIDE_EUROPE = ['TUR', 'CYP', 'CYN', 'ISR', 'GEG', 'ARM', 'AZE', 'KAZ', 'PMD', 'PAZ']

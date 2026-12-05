@@ -1,10 +1,10 @@
 import { useRouter, type ErrorComponentProps } from "@tanstack/react-router"
 import { FaRedo } from "react-icons/fa"
 import { ApiError, RATE_LIMIT_STATUS } from "../../utils/apiError"
-import './StandingError.css'
+import './RouteError.css'
 
-// Error screen of the standings and team pages
-export default function StandingError({ error }: ErrorComponentProps) {
+// Error screen of the routes that load data (standings and team pages)
+export default function RouteError({ error }: ErrorComponentProps) {
     const router = useRouter()
     const rateLimited = error instanceof ApiError && error.status === RATE_LIMIT_STATUS
 

@@ -8,6 +8,12 @@ import { getZoneFor, getZones } from "../../utils/competitions"
 import Podium from "./Podium"
 const standings = getRouteApi('/competition/$ligueCode')
 
+// Column names read out when the sort changes
+const SORT_LABEL = {
+    position: 'rank', played: 'matches played', won: 'wins', draw: 'draws',
+    defeat: 'losses', 'goal difference': 'goal difference', points: 'points',
+} as const
+
 export default function Standing({code}: {code:string}){
     const [sortKey, setSortKey] = useState<'position'|'points'|'won'|'defeat'|'goal difference'|'draw'|'played'|null>('position')
     const [sortDir, setSortDir] = useState<'asc'|'desc'>('asc')
@@ -134,7 +140,7 @@ export default function Standing({code}: {code:string}){
                 <div
   className="standing-scroll"
   role="region"
-  aria-label="Classement, défiler horizontalement pour voir plus de colonnes"
+  aria-label="Standings table, scroll horizontally to see more columns"
   tabIndex={0}
 >
             <table className='standing-grid'>
@@ -192,7 +198,7 @@ export default function Standing({code}: {code:string}){
                 </ul>
             )}
             <div aria-live="polite" className="visually-hidden">
-  {sortKey && `Trié par ${sortKey}, ordre ${sortDir === 'asc' ? 'croissant' : 'décroissant'}`}
+  {sortKey && `Sorted by ${SORT_LABEL[sortKey]}, ${sortDir === 'asc' ? 'ascending' : 'descending'}`}
 </div>
             {/* Search result count, only while searching (after the debounce, not on every keystroke) */}
             <div aria-live="polite" className="visually-hidden">
