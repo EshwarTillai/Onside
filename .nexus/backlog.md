@@ -18,7 +18,7 @@
 - [x] Team view: full season history (score, opponent, date, home/away).
 - [x] Team view: upcoming fixtures.
 - [x] Team view: cumulative points chart (Recharts), with a Points | Goals toggle (goals scored vs conceded).
-- [ ] Loading / error / empty / data states on every fetching view.
+- [x] Loading / error / empty / data states on every fetching view.
 - [ ] Accessibility pass (keyboard nav, screen reader check, contrast).
 - [ ] Responsive pass.
 - [ ] README.
