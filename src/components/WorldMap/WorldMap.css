@@ -83,7 +83,7 @@
 }
 
 .map-badge circle {
-    fill: rgb(249, 252, 252);
+    fill: var(--crest-bg);
     stroke: var(--accent-color);
     stroke-width: 2px;
     filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
@@ -168,7 +168,7 @@
     object-fit: contain;
     padding: 3px;
     border-radius: 50%;
-    background-color: rgb(249, 252, 252);
+    background-color: var(--crest-bg);
 }
 .map-chip.is-hovered,
 .map-chip:focus-visible {

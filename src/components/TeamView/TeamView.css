@@ -33,7 +33,7 @@
   object-fit: contain;
   padding: 3px;
   border-radius: 50%;
-  background: rgb(249, 252, 252);
+  background: var(--crest-bg);
 }
 .competition-switch:hover,
 .competition-switch:focus-visible {
@@ -355,8 +355,8 @@
 }
 
 .result-W { background: var(--pitch-dark); }
-.result-D { background: #6b7280; }
-.result-L { background: #c22f35; }
+.result-D { background: var(--result-draw); }
+.result-L { background: var(--result-loss); }
 
 @media (max-width: 540px) {
   .team-view {

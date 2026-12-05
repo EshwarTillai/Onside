@@ -10,7 +10,7 @@
 .searchInput {
     background-color: var(--bg);
     color: var(--text);
-    padding: 6px 32px 6px 6px; /* espace à droite pour l'icône */
+    padding: 6px 32px 6px 6px; /* room for the search icon on the right */
     border: 1px solid var(--accent-color);
     border-radius: 5px;
     width: 25%;
@@ -170,25 +170,11 @@
     color: var(--text);
 
 }
-@media (max-width: 640px) {
-  .standing-grid {
-    font-size: 12px;
-  }
-  .standing-grid thead th {
-    padding: 10px 4px;
-    font-size: 11px;
-  }
-  .standing-grid td {
-    padding: 8px 4px;
-    font-size: 12px;
-  }
-
-}
 
 .standing-scroll {
   width: 100%;
   overflow-x: auto;
-  -webkit-overflow-scrolling: touch; /* scroll fluide sur iOS */
+  -webkit-overflow-scrolling: touch; /* smooth scrolling on iOS */
 }
 
 .standing-scroll:focus-visible {
@@ -196,40 +182,6 @@
   outline-offset: 2px;
 }
 
-@media (max-width: 540px) {
-  .standing-container {
-    padding: 10px 8px;
-    gap: 10px;
-  }
-
-  .searchInput {
-    width: 100%;
-    box-sizing: border-box;
-  }
-
-  .standing-grid {
-    font-size: 12px;
-    min-width: 560px; /* force le scroll au lieu d'écraser les colonnes */
-  }
-
-  .standing-grid thead th {
-    padding: 8px 6px;
-    font-size: 11px;
-  }
-
-  .standing-grid td {
-    padding: 8px 6px;
-    font-size: 12px;
-  }
-
-  .teamLogo {
-    width: 22px;
-  }
-
-  .standing-grid td:nth-child(2) {
-    white-space: nowrap; /* on garde nowrap puisqu'on scroll maintenant */
-  }
-}
 /* No team matches the search. The single cell is both first and last child,
    so reset the rank (first column) and points (last column) cell styles. */
 .standing-grid tbody tr.empty-search td {
@@ -267,14 +219,6 @@
   outline-offset: 2px;
 }
 
-/* On small screens the table is wider than the viewport (horizontal scroll),
-   so a centered message would sit off-screen to the right: align it left instead */
-@media (max-width: 540px) {
-  .standing-grid tbody tr.empty-search td {
-    text-align: left;
-  }
-}
-
 /* Leagues: podium on the left, the rest of the table on the right */
 .standing-layout {
   display: grid;
@@ -298,12 +242,24 @@
 @keyframes standing-fade-in {
   from { opacity: 0; transform: translateY(12px); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .standing-layout .standing-container { animation: none; }
-}
 .standing-layout .searchInput {
   width: 50%;
 }
+
+/* Search results appear one row after the other (from row 13 on, all together) */
+.rows-reveal tr {
+  animation: row-reveal 0.3s ease-out calc(var(--row, 0) * 40ms) backwards;
+}
+@keyframes row-reveal {
+  from { opacity: 0; transform: translateX(-10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .standing-layout .standing-container,
+  .rows-reveal tr { animation: none; }
+}
+
+/* Responsive, from the widest breakpoint to the narrowest */
 @media (max-width: 900px) {
   .standing-layout {
     grid-template-columns: 1fr;
@@ -316,23 +272,52 @@
     margin: 0 auto;
   }
 }
+
+@media (max-width: 640px) {
+  .standing-grid {
+    font-size: 12px;
+  }
+  .standing-grid thead th {
+    padding: 10px 4px;
+    font-size: 11px;
+  }
+  .standing-grid td {
+    padding: 8px 4px;
+    font-size: 12px;
+  }
+}
+
 @media (max-width: 540px) {
+  .standing-container {
+    padding: 10px 8px;
+    gap: 10px;
+  }
+  .searchInput,
+  .standing-layout .searchInput {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .standing-grid {
+    min-width: 560px; /* scroll horizontally instead of squeezing the columns */
+  }
+  .standing-grid thead th {
+    padding: 8px 6px;
+  }
+  .standing-grid td {
+    padding: 8px 6px;
+  }
+  .standing-grid td:nth-child(2) {
+    white-space: nowrap; /* the table scrolls, so team names stay on one line */
+  }
+  .teamLogo {
+    width: 22px;
+  }
+  /* The table is wider than the screen here: a centered message would sit off-screen, align it left */
+  .standing-grid tbody tr.empty-search td {
+    text-align: left;
+  }
   .standing-layout {
     padding: 10px 8px;
     gap: 16px;
   }
-  .standing-layout .searchInput {
-    width: 100%;
-  }
-}
-
-/* Search results appear one row after the other (from row 13 on, all together) */
-.rows-reveal tr {
-  animation: row-reveal 0.3s ease-out calc(var(--row, 0) * 40ms) backwards;
-}
-@keyframes row-reveal {
-  from { opacity: 0; transform: translateX(-10px); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .rows-reveal tr { animation: none; }
 }
