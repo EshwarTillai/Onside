@@ -25,6 +25,11 @@ body {
   --zone-qualify: var(--pitch);
   --zone-playoff: #2a64c9;
   --zone-out: #b0457c;
+  /* Landing map: other countries vs the 5 clickable league countries */
+  --map-land: #cbc8ce;
+  --map-league: color-mix(in srgb, var(--accent-color) 55%, var(--bg));
+  /* Champions League blue: UEFA countries light up with it when its crest is hovered */
+  --cl-blue: #2347c5;
   }
 
   [data-theme="dark"] {
@@ -39,6 +44,8 @@ body {
     --chart-conceded: #9d8cf5;
     --zone-playoff: #4f94e8;
     --zone-out: #d46ba6;
+    --map-land: #313236;
+    --cl-blue: #4d7cff;
   }
   .third-color {
     color:var(--accent-color)
