@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { Outlet } from '@tanstack/react-router'
 import type {StandingsResponse } from '../types/utils'
 import StandingError from '../components/Standing/StandingError'
+import { ApiError } from '../utils/apiError'
 export const Route = createFileRoute('/competition/$ligueCode')({
   component: RouteComponent,
     loader: async (args)=>{
@@ -14,7 +15,7 @@ export const Route = createFileRoute('/competition/$ligueCode')({
           standingData: result
         }
        }else{
-        throw new Error ("an Error occured with the status" +  response.status)
+        throw new ApiError(response.status)
        }
     },
     errorComponent:StandingError

@@ -57,6 +57,16 @@ body {
     transition: background 0.2s, color 0.2s;
   }
 
+/* Full-height page: the footer stays at the bottom on short pages */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.main {
+  flex: 1;
+}
+
 /* Read by screen readers, not shown */
 .visually-hidden {
   position: absolute;

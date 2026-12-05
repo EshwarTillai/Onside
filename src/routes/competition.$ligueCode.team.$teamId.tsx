@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import TeamView from '../components/TeamView/TeamView'
 import StandingError from '../components/Standing/StandingError'
+import { ApiError } from '../utils/apiError'
 import type { Team, TeamMatchesResponse } from '../types/utils'
 
 export const Route = createFileRoute('/competition/$ligueCode/team/$teamId')({
@@ -9,7 +10,7 @@ export const Route = createFileRoute('/competition/$ligueCode/team/$teamId')({
     const { teamId, ligueCode } = args.params
     const response = await fetch(`/api/team-matches?id=${teamId}&competition=${ligueCode}`)
     if (!response.ok) {
-      throw new Error("an Error occured with the status " + response.status)
+      throw new ApiError(response.status)
     }
     const result: TeamMatchesResponse = await response.json()
     // The matches endpoint has no team object of its own: take it from any match the team plays

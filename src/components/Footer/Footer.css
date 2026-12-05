@@ -1,0 +1,27 @@
+.footer {
+    margin-top: 32px;
+    padding: 16px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-dim);
+}
+
+.footer p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+.footer a {
+    color: var(--accent-color);
+    font-weight: 600;
+    text-decoration: none;
+}
+.footer a:hover {
+    text-decoration: underline;
+}
+.footer a:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
