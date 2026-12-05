@@ -1,5 +1,5 @@
 import { getRouteApi, Link } from "@tanstack/react-router"
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { FaArrowUp, FaArrowDown } from "react-icons/fa"
 import './Standing.css'
 import useDebounce from "../../customHooks/useDebounce"
@@ -13,6 +13,7 @@ export default function Standing({code}: {code:string}){
     const {standingData} = standings.useLoaderData()
     const [searchTerm,setSearchTerm] = useState<string>('')
     const debouncedSearch = useDebounce(searchTerm,500)
+    const searchInputRef = useRef<HTMLInputElement>(null)
     const totalTable = standingData.standings.find(s => s.type === "TOTAL")?.table ?? []
     // Zones follow the team's real position, not the row order (which changes with sorting/search)
     const zones = getZones(code, totalTable.length)
@@ -90,6 +91,15 @@ export default function Standing({code}: {code:string}){
     }
 
         const comparator = getComparator()
+        // Leading/trailing spaces shouldn't make a search fail
+        const query = debouncedSearch.trim().toLowerCase()
+        const sortedRows = comparator ? [...totalTable].sort(comparator) : totalTable
+        const visibleRows = sortedRows.filter(row => row.team.name.toLowerCase().includes(query))
+
+        function clearSearch() {
+            setSearchTerm('')
+            searchInputRef.current?.focus()
+        }
         return(
             <div className="standing-container " >
                 <input
@@ -98,6 +108,8 @@ export default function Standing({code}: {code:string}){
                 className="searchInput"
                 placeholder="Name"
                 aria-label="Search a team"
+                ref={searchInputRef}
+                value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 />
                 <div
@@ -120,9 +132,15 @@ export default function Standing({code}: {code:string}){
                     </tr>
                 </thead>
                 <tbody>
-                    {standingData.standings.filter(e => e.type ==="TOTAL").map(x =>
-                    (comparator ?   [...x.table].sort(comparator) :
-                    x.table).filter(filterItem => filterItem.team.name.toLowerCase().includes(debouncedSearch.toLowerCase())).map(item => 
+                    {visibleRows.length === 0 && query !== '' && (
+                        <tr className="empty-search">
+                            <td colSpan={8}>
+                                <p>No team matches "{debouncedSearch.trim()}".</p>
+                                <button type="button" className="clear-search" onClick={clearSearch}>Clear search</button>
+                            </td>
+                        </tr>
+                    )}
+                    {visibleRows.map(item => 
                         <tr key={item.team.id} className={zoneClass(item.position)}> 
                         <td>{item.position}{zoneText(item.position)}</td>
                         <td className="teamName"><Link to="/competition/$ligueCode/team/$teamId" params={{teamId: item.team.id.toString(), ligueCode: code}}><img aria-hidden="true" className="teamLogo" src={item.team.crest}/> {item.team.name} </Link></td>
@@ -133,9 +151,7 @@ export default function Standing({code}: {code:string}){
                         <td>{item.goalDifference} </td>
                         <td>{item.points} </td>
                         </tr>
-                    )
-                    ) 
-                }
+                    )}
                 </tbody>
             </table>
             </div>
@@ -152,6 +168,12 @@ export default function Standing({code}: {code:string}){
             <div aria-live="polite" className="visually-hidden">
   {sortKey && `Trié par ${sortKey}, ordre ${sortDir === 'asc' ? 'croissant' : 'décroissant'}`}
 </div>
+            {/* Search result count, only while searching (after the debounce, not on every keystroke) */}
+            <div aria-live="polite" className="visually-hidden">
+                {query !== '' && (visibleRows.length === 0
+                    ? 'No team found'
+                    : `${visibleRows.length} ${visibleRows.length === 1 ? 'team' : 'teams'} found`)}
+            </div>
             </div>
         )
 }

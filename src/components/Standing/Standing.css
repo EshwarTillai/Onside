@@ -249,3 +249,47 @@ span {
     white-space: nowrap; /* on garde nowrap puisqu'on scroll maintenant */
   }
 }
+/* No team matches the search. The single cell is both first and last child,
+   so reset the rank (first column) and points (last column) cell styles. */
+.standing-grid tbody tr.empty-search td {
+  width: auto;
+  padding: 24px 12px;
+  text-align: center;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-dim);
+}
+
+.empty-search p {
+  margin: 0 0 12px;
+}
+
+.clear-search {
+  padding: 6px 14px;
+  border: 1px solid var(--accent-color);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.clear-search:hover {
+  background: var(--accent-color);
+  color: var(--bg);
+}
+
+.clear-search:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+/* On small screens the table is wider than the viewport (horizontal scroll),
+   so a centered message would sit off-screen to the right: align it left instead */
+@media (max-width: 540px) {
+  .standing-grid tbody tr.empty-search td {
+    text-align: left;
+  }
+}
