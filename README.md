@@ -94,7 +94,3 @@ src/
 ## Deployment
 
 Deployed on Vercel. In the Vercel project settings, add the environment variable `FOOTBALL_DATA_API_KEY` (never prefix it with `VITE_`, which would inline it into the client bundle).
-
-## License
-
-[MIT](LICENSE) © 2026 Eshwar Tillaisababady
