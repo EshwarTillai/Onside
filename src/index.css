@@ -9,21 +9,27 @@ body {
  :root {
     --bg: rgb(228, 226, 226);
     --text: black;
-    --accent-color: #500570
-  --pitch: #17b95c;
-  --pitch-dark: #0f8a44;
-  --gold: #e8b923;
-  --red: #e5484d;
+    --accent-color: #500570;
+  /* Light theme values: all text colors >= 4.5:1 against --bg */
+  --pitch: #0d7038;
+  --pitch-dark: #0b7a3b; /* badge background, white text 5.4:1 */
+  --gold: #7a5800;
+  --red: #b3262c;
   --card: #121a2c;
   --row-alt: #16203570;
   --border: #223052;
-  --text-dim: #7e8bab;
+  --text-dim: #525e78;
   }
 
   [data-theme="dark"] {
     --bg: #1b1c1d;
     --text: white;
-    --accent-color:#DA8FFA
+    --accent-color: #DA8FFA;
+    --pitch: #17b95c;
+    --gold: #e8b923;
+    --red: #f07174;
+    --border: #626e8e; /* >= 3:1 against --bg */
+    --text-dim: #7e8bab;
   }
   .third-color {
     color:var(--accent-color)
