@@ -8,6 +8,20 @@
     list-style: none;
 }
 
+.breadcrumb a {
+    color: var(--accent-color);
+    text-decoration: none;
+}
+
+.breadcrumb a:hover,
+.breadcrumb a:focus-visible {
+    text-decoration: underline;
+}
+
+.breadcrumb [aria-current="page"] {
+    color: var(--text);
+}
+
 .breadcrumb li:not(:last-child)::after {
     content: "\276F";
     content: "\276F" / "";

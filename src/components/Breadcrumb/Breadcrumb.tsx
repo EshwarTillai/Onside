@@ -12,7 +12,8 @@ export default function Breadcrumb(){
                 <li key={match.id}> 
                     {index === crumbs.length - 1 ? 
                     <span aria-current="page">{match.loaderData?.crumb}</span> : 
-                    <Link to={match.pathname}>{match.loaderData?.crumb}</Link>}
+                    // exact: a parent crumb must not get the router's aria-current="page" (only the last item is the current page)
+                    <Link to={match.pathname} activeOptions={{ exact: true }}>{match.loaderData?.crumb}</Link>}
                 </li>
                 )
             })

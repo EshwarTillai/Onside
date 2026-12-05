@@ -1,6 +1,6 @@
 .navbar {
-  width: 100dvw;
-  max-width: 100dvw;
+  width: 100%;
+  box-sizing: border-box; /* padding included, so the navbar never overflows the viewport */
   height: 56px;
   display: flex;
   justify-content: space-between;
@@ -12,6 +12,7 @@
 }
 a:has(.navbarTitle) {
   text-decoration: none;
+  color: var(--text);
 }
 .navbarTitle {
   font-size: 32px;
