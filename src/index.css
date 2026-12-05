@@ -19,6 +19,8 @@ body {
   --row-alt: #16203570;
   --border: #223052;
   --text-dim: #525e78;
+  /* "Goals conceded" chart line: validated against --pitch for color-blind separation */
+  --chart-conceded: #6a3fb5;
   }
 
   [data-theme="dark"] {
@@ -30,6 +32,7 @@ body {
     --red: #f07174;
     --border: #626e8e; /* >= 3:1 against --bg */
     --text-dim: #7e8bab;
+    --chart-conceded: #9d8cf5;
   }
   .third-color {
     color:var(--accent-color)
