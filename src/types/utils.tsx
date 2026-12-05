@@ -56,5 +56,6 @@ export interface Match {
 
 export interface TeamMatchesResponse {
   history: Match[],
-  fixtures: Match[]
+  fixtures: Match[],
+  competitions: string[] // codes of the supported competitions the team plays this season, e.g. ["PL", "CL"]
 }

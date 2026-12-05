@@ -29,6 +29,7 @@ export const Route = createFileRoute('/competition/$ligueCode/team/$teamId')({
 
 function RouteComponent() {
   const { team, matches } = Route.useLoaderData()
-  const { teamId } = Route.useParams()
-  return <TeamView teamId={Number(teamId)} team={team} matches={matches} />
+  const { teamId, ligueCode } = Route.useParams()
+  // Keyed so that switching league <-> Champions League starts the page fresh (carousel back to slide 1, entrance replayed)
+  return <TeamView key={`${ligueCode}-${teamId}`} teamId={Number(teamId)} team={team} matches={matches} competitionCode={ligueCode} />
 }

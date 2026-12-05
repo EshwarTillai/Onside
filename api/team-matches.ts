@@ -13,10 +13,10 @@ export default async function handler(request:Request):Promise<Response> {
     if (competition !== null && !isSupportedCompetition(competition)) {
         return new Response(JSON.stringify({ error: "The given championship does not exist" }), { status: 404, headers: { "Content-Type": "application/json" } })
     }
-    // Optional league filter: without it the API also returns cup / Champions League matches
-    const query = competition ? `?competitions=${competition}` : ""
     try {
-        const response = await fetch(`${base_url}/v4/teams/${encodeURIComponent(id)}/matches${query}`,
+        // All the team's matches of the season, unfiltered: the same single request also tells
+        // which competitions the team plays (e.g. its league and the Champions League)
+        const response = await fetch(`${base_url}/v4/teams/${encodeURIComponent(id)}/matches`,
             {
                 headers: {
                     "X-Auth-Token": process.env.FOOTBALL_DATA_API_KEY ?? "",
@@ -27,10 +27,15 @@ export default async function handler(request:Request):Promise<Response> {
         if (!response.ok){
             return new Response(JSON.stringify({error: `Error with the status ${response.status}` }), {status:response.status,  headers: {"Content-Type": "application/json"}})
         }else {
-           const result = await response.json() as { matches: { status: string }[] } // To change once I have the list of info I need
-           const history = result.matches.filter((match) => match.status === "FINISHED")  
-           const fixtures = result.matches.filter((match) => match.status !== "FINISHED")
-            return new Response(JSON.stringify({ history, fixtures }), {
+           const result = await response.json() as { matches: { status: string, competition: { code: string } }[] }
+           // Supported competitions with at least one match this season (played or scheduled)
+           const competitions = [...new Set(result.matches.map((match) => match.competition.code))]
+               .filter((code) => isSupportedCompetition(code))
+           // Optional filter on one competition, done here rather than by the API (see above)
+           const matches = competition ? result.matches.filter((match) => match.competition.code === competition) : result.matches
+           const history = matches.filter((match) => match.status === "FINISHED")
+           const fixtures = matches.filter((match) => match.status !== "FINISHED")
+            return new Response(JSON.stringify({ history, fixtures, competitions }), {
                 headers: { "Content-Type": "application/json" },
             })
 
