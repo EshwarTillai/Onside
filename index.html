@@ -11,6 +11,18 @@
       rel="stylesheet"
     />
     <title>onside</title>
+    <script>
+      // Apply the saved (or system) theme before first paint to avoid a light flash on reload.
+      // Keep in sync with getInitialTheme() in src/context/ThemeProvider.tsx
+      (function () {
+        var theme;
+        try { theme = localStorage.getItem("onside-theme"); } catch (e) {}
+        if (theme !== "light" && theme !== "dark") {
+          theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
