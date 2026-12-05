@@ -1,0 +1,186 @@
+.world-map {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.world-map-svg {
+    /* As wide as the screen; the height follows the viewBox ratio */
+    width: 100%;
+    height: auto;
+    display: block;
+    /* The frame cuts through land: fade the edges instead of a hard rectangular cut */
+    mask-image:
+        linear-gradient(to right, transparent, black 10%, black 90%, transparent),
+        linear-gradient(to bottom, transparent, black 8%, black 92%, transparent);
+    mask-composite: intersect;
+}
+
+/* Strokes keep the same on-screen width whatever the zoom */
+.world-map-svg path,
+.world-map-svg circle {
+    vector-effect: non-scaling-stroke;
+}
+
+/* ---- Countries ---- */
+
+.map-country {
+    fill: var(--map-land);
+    stroke: var(--bg);
+    stroke-width: 0.6px;
+    stroke-linejoin: round;
+    transition: fill 0.2s, opacity 0.3s;
+}
+
+.map-country--league {
+    fill: var(--map-league);
+    cursor: pointer;
+}
+
+.map-league.is-hovered .map-country--league,
+.map-league.is-selected .map-country--league {
+    fill: var(--accent-color);
+}
+
+/* Champions League hovered (or clicked): every UEFA country lights up in its blue */
+.world-map.is-cl-active .map-country--uefa {
+    fill: var(--cl-blue);
+}
+
+/* Glow around Europe, shown with the blue */
+.map-europe-glow {
+    fill: var(--cl-blue);
+    stroke: var(--cl-blue);
+    stroke-width: 6px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+.world-map.is-cl-active .map-europe-glow {
+    opacity: 0.9;
+    animation: europe-glow-pulse 1.8s ease-in-out 0.3s infinite alternate;
+}
+@keyframes europe-glow-pulse {
+    from { opacity: 0.9; }
+    to { opacity: 0.45; }
+}
+
+/* SVG links have no visible focus ring by default: draw one on the country */
+.map-league { outline: none; }
+.map-league:focus-visible .map-country--league {
+    stroke: var(--text);
+    stroke-width: 2px;
+}
+
+/* ---- Crest badges ---- */
+
+.map-badge {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.2s, opacity 0.3s;
+    cursor: pointer;
+}
+
+.map-badge circle {
+    fill: rgb(249, 252, 252);
+    stroke: var(--accent-color);
+    stroke-width: 2px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+}
+
+.map-league.is-hovered .map-badge {
+    transform: scale(1.18);
+}
+
+/* ---- Champions League crest (in the Atlantic) ---- */
+
+.map-league--cl .map-badge circle {
+    stroke: var(--cl-blue);
+}
+
+.map-cl-label {
+    fill: var(--text);
+    text-anchor: middle;
+    font-weight: 700;
+    cursor: pointer;
+    transition: fill 0.2s, opacity 0.3s;
+}
+.map-league--cl.is-hovered .map-cl-label {
+    fill: var(--cl-blue);
+}
+
+/* ---- Zoom on click: fade everything but the chosen country ---- */
+
+.world-map.is-zooming .map-country {
+    opacity: 0.25;
+}
+.world-map.is-zooming .is-selected .map-country {
+    opacity: 1;
+}
+.world-map.is-zooming .map-league:not(.is-selected) .map-badge,
+.world-map.is-zooming .map-league:not(.is-selected) .map-cl-label {
+    opacity: 0;
+}
+/* Zooming on the Champions League: keep Europe lit, fade the rest of the world */
+.world-map.is-zooming.is-cl-active .map-country--uefa {
+    opacity: 1;
+}
+
+/* ---- Caption ---- */
+
+.map-caption {
+    margin: 4px 0 0;
+    min-height: 1.5em;
+    color: var(--text-dim);
+}
+.map-caption strong {
+    color: var(--accent-color);
+}
+
+/* ---- Mobile chips (hidden on large screens) ---- */
+
+.map-chips {
+    display: none;
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.map-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px 6px 6px;
+    border: 1px solid var(--accent-color);
+    border-radius: 999px;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+.map-chip img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    padding: 3px;
+    border-radius: 50%;
+    background-color: rgb(249, 252, 252);
+}
+.map-chip.is-hovered,
+.map-chip:focus-visible {
+    background: color-mix(in srgb, var(--accent-color) 20%, transparent);
+}
+
+@media (max-width: 640px) {
+    .map-chips { display: flex; }
+    .map-caption { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .map-country, .map-badge, .map-cl-label, .map-chip, .map-europe-glow { transition: none; }
+    .world-map.is-cl-active .map-europe-glow { animation: none; }
+}
