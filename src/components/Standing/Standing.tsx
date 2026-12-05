@@ -1,10 +1,11 @@
 import { getRouteApi, Link } from "@tanstack/react-router"
-import { useRef, useState } from "react"
+import { useRef, useState, type CSSProperties } from "react"
 import { FaArrowUp, FaArrowDown } from "react-icons/fa"
 import './Standing.css'
 import useDebounce from "../../customHooks/useDebounce"
 import type { Row } from "../../types/utils"
 import { getZoneFor, getZones } from "../../utils/competitions"
+import Podium from "./Podium"
 const standings = getRouteApi('/competition/$ligueCode')
 
 export default function Standing({code}: {code:string}){
@@ -17,6 +18,10 @@ export default function Standing({code}: {code:string}){
     const totalTable = standingData.standings.find(s => s.type === "TOTAL")?.table ?? []
     // Zones follow the team's real position, not the row order (which changes with sorting/search)
     const zones = getZones(code, totalTable.length)
+    // Leagues show their top 3 on a podium and the rest in the table; the Champions League keeps one table
+    const hasPodium = code !== 'CL' && totalTable.length >= 3
+    const podiumRows = hasPodium ? totalTable.filter(row => row.position <= 3) : []
+    const tableRows = hasPodium ? totalTable.filter(row => row.position > 3) : totalTable
     function getComparator(){
             switch (sortKey) {
                 case ('position'):
@@ -93,15 +98,29 @@ export default function Standing({code}: {code:string}){
         const comparator = getComparator()
         // Leading/trailing spaces shouldn't make a search fail
         const query = debouncedSearch.trim().toLowerCase()
-        const sortedRows = comparator ? [...totalTable].sort(comparator) : totalTable
-        const visibleRows = sortedRows.filter(row => row.team.name.toLowerCase().includes(query))
+        const matches = (row: Row) => row.team.name.toLowerCase().includes(query)
+        const sortedRows = comparator ? [...tableRows].sort(comparator) : tableRows
+        const visibleRows = sortedRows.filter(matches)
+        // The podium never filters, but its matching teams count as search results
+        const podiumMatches = query === '' ? 0 : podiumRows.filter(matches).length
+        const resultCount = visibleRows.length + podiumMatches
+        // From the first search on, each new result list (clearing included) appears row by row.
+        // Not on the first display: the table already fades in as a whole
+        const [revealRows, setRevealRows] = useState(false)
+        if (query !== '' && !revealRows) setRevealRows(true)
+        // Once a list has appeared, drop the animation: sorting moves the rows in the DOM,
+        // which would replay it
+        const [revealedFor, setRevealedFor] = useState<string | null>(null)
+        const revealing = revealRows && revealedFor !== query
 
         function clearSearch() {
             setSearchTerm('')
             searchInputRef.current?.focus()
         }
         return(
-            <div className="standing-container " >
+            <div className={hasPodium ? "standing-layout" : undefined}>
+            {hasPodium && <Podium rows={podiumRows} code={code} query={query} />}
+            <div className="standing-container" >
                 <input
                 id="searchInput"
                 name="searchInput"
@@ -131,17 +150,24 @@ export default function Standing({code}: {code:string}){
                         <th aria-sort={sortKey === 'points' ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}><button className="standingHeaderColumn" onClick={()=>{handleSort('points')}}>Pts {sortKey === 'points' && (sortDir === 'asc' ? <FaArrowUp className="third-color"/> : <FaArrowDown className="third-color"/>)}</button></th>
                     </tr>
                 </thead>
-                <tbody>
+                {/* A new key per search remounts the rows, which replays their entrance */}
+                <tbody
+                    key={revealRows ? query : 'initial'}
+                    className={revealing ? 'rows-reveal' : undefined}
+                    onAnimationEnd={(e) => { if (e.target === e.currentTarget.lastElementChild) setRevealedFor(query) }}
+                >
                     {visibleRows.length === 0 && query !== '' && (
                         <tr className="empty-search">
                             <td colSpan={8}>
-                                <p>No team matches "{debouncedSearch.trim()}".</p>
+                                <p>{podiumMatches > 0
+                                    ? `No other team matches "${debouncedSearch.trim()}".`
+                                    : `No team matches "${debouncedSearch.trim()}".`}</p>
                                 <button type="button" className="clear-search" onClick={clearSearch}>Clear search</button>
                             </td>
                         </tr>
                     )}
-                    {visibleRows.map(item => 
-                        <tr key={item.team.id} className={zoneClass(item.position)}> 
+                    {visibleRows.map((item, index) =>
+                        <tr key={item.team.id} className={zoneClass(item.position)} style={{ '--row': Math.min(index, 12) } as CSSProperties}>
                         <td>{item.position}{zoneText(item.position)}</td>
                         <td className="teamName"><Link to="/competition/$ligueCode/team/$teamId" params={{teamId: item.team.id.toString(), ligueCode: code}}><img aria-hidden="true" className="teamLogo" src={item.team.crest}/> {item.team.name} </Link></td>
                         <td> {item.playedGames}</td>
@@ -170,9 +196,10 @@ export default function Standing({code}: {code:string}){
 </div>
             {/* Search result count, only while searching (after the debounce, not on every keystroke) */}
             <div aria-live="polite" className="visually-hidden">
-                {query !== '' && (visibleRows.length === 0
+                {query !== '' && (resultCount === 0
                     ? 'No team found'
-                    : `${visibleRows.length} ${visibleRows.length === 1 ? 'team' : 'teams'} found`)}
+                    : `${resultCount} ${resultCount === 1 ? 'team' : 'teams'} found`)}
+            </div>
             </div>
             </div>
         )

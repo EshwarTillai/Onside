@@ -1,0 +1,160 @@
+.podium {
+    --medal-1: var(--gold);
+    --medal-2: #6b7280;
+    --medal-3: #9a5a24;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+[data-theme="dark"] .podium {
+    --medal-2: #b8c0cc;
+    --medal-3: #d08a4e;
+}
+
+/* Visual order 2nd, 1st, 3rd; the DOM keeps 1st, 2nd, 3rd */
+.podium-step { flex: 1 1 0; min-width: 0; max-width: 140px; transition: opacity 0.2s; }
+.podium-step--1 { order: 2; --medal: var(--medal-1); --step-height: 260px; --rise-delay: 0.5s; }
+.podium-step--2 { order: 1; --medal: var(--medal-2); --step-height: 230px; --rise-delay: 0.25s; }
+.podium-step--3 { order: 3; --medal: var(--medal-3); --step-height: 210px; --rise-delay: 0s; }
+
+.podium-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: var(--text);
+    text-decoration: none;
+}
+
+/* Standing.css styles every span as a block with padding: reset it here */
+.podium span { display: block; padding: 0; color: inherit; font-size: inherit; }
+
+.podium-crest {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    transition: transform 0.2s;
+}
+.podium-step--1 .podium-crest { width: 80px; height: 80px; }
+
+.podium-team {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 700;
+    font-size: 17px;
+}
+
+.podium-block {
+    box-sizing: border-box;
+    width: 100%;
+    height: var(--step-height);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 6px;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--medal);
+    border-radius: 10px 10px 0 0;
+    background: color-mix(in srgb, var(--medal) 14%, var(--bg));
+    box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.6);
+    transition: background 0.2s;
+}
+
+.podium .podium-rank {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--medal);
+}
+
+.podium .podium-points {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--pitch);
+    font-variant-numeric: tabular-nums;
+}
+.podium-points small { font-size: 15px; font-weight: 600; }
+
+.podium-stats {
+    display: flex;
+    gap: 14px;
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+}
+.podium-stats div { display: flex; flex-direction: column; align-items: center; }
+.podium-stats dt {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text-dim);
+}
+.podium-stats dd { margin: 0; font-weight: 600; font-size: 18px; }
+.podium-stats--secondary dd { font-size: 16px; }
+
+/* Hover, keyboard focus and search highlight */
+.podium-link:hover .podium-crest,
+.podium-link:focus-visible .podium-crest,
+.podium-step.is-match .podium-crest {
+    transform: scale(1.08);
+}
+.podium-link:hover .podium-block,
+.podium-step.is-match .podium-block {
+    background: color-mix(in srgb, var(--medal) 28%, var(--bg));
+}
+.podium-step.is-match .podium-block { border-color: var(--accent-color); border-top-color: var(--medal); }
+.podium-link { outline: none; }
+.podium-link:focus-visible .podium-block { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+.podium-step.is-dimmed { opacity: 0.4; }
+
+@media (max-width: 540px) {
+    .podium-step { max-width: 118px; }
+    .podium-step--1 { --step-height: 240px; }
+    .podium-step--2 { --step-height: 215px; }
+    .podium-step--3 { --step-height: 195px; }
+    .podium .podium-rank { font-size: 38px; }
+    .podium .podium-points { font-size: 24px; }
+    .podium-stats dd { font-size: 16px; }
+    .podium-stats--secondary dd { font-size: 14px; }
+    .podium-crest { width: 48px; height: 48px; }
+    .podium-step--1 .podium-crest { width: 60px; height: 60px; }
+    .podium-team { font-size: 15px; }
+    .podium-stats { gap: 10px; }
+}
+
+/* ---- Entrance: the steps grow from the ground, 3rd then 2nd then 1st,
+   then their stats and the club on top appear.
+   "backwards" fill: once over, the animations let go (the hover scale on the crest keeps working) ---- */
+.podium-block {
+    overflow: hidden;
+    animation: podium-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--rise-delay) backwards;
+}
+.podium-block > * {
+    animation: podium-fade 0.35s ease-out calc(var(--rise-delay) + 0.45s) backwards;
+}
+.podium-crest,
+.podium-team {
+    animation: podium-drop 0.4s ease-out calc(var(--rise-delay) + 0.55s) backwards;
+}
+@keyframes podium-rise {
+    from { height: 0; padding-top: 0; padding-bottom: 0; }
+}
+@keyframes podium-fade {
+    from { opacity: 0; }
+}
+@keyframes podium-drop {
+    from { opacity: 0; transform: translateY(-16px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .podium-step, .podium-crest, .podium-block { transition: none; }
+    .podium-block, .podium-block > *, .podium-crest, .podium-team { animation: none; }
+}
