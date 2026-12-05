@@ -90,7 +90,23 @@ Requirements: Node.js 22+ and the [Vercel CLI](https://vercel.com/docs/cli) (`np
 | `npm run dev` | Vite dev server only (no `/api`) |
 | `npm run build` | Typecheck (`tsc -b`) and production build |
 | `npm run lint` | Lint with oxlint |
+| `npm test` | Unit and component tests (Vitest) |
+| `npm run test:watch` | Vitest in watch mode |
+| `npm run test:e2e` | Starts the Vite dev server and runs the Cypress end-to-end tests |
+| `npm run cy:open` | Opens the Cypress app (dev server already running) |
 | `npm run preview` | Preview the production build (no `/api`) |
+
+## Tests
+
+- **Unit and component tests** with [Vitest](https://vitest.dev/) (Jest-compatible API, reuses the Vite config), [Testing Library](https://testing-library.com/) and jsdom:
+  - `src/utils/*.test.ts`: points and goals over the season, results seen from either side (penalty shoot-outs included), table zones;
+  - `api/_tests/`: both API routes with a mocked `fetch` (validation, cache header only on success, 429 passed through, competition filter);
+  - `src/components/**/*.test.tsx`: the real route tree with a fake `/api`: podium, search, sorting, Champions League without podium, error screen and retry, fixtures carousel.
+- **End-to-end tests** with [Cypress](https://www.cypress.io/) (`cypress/e2e/`): map → standings → team page, search and sorting, carousel, league ↔ Champions League switch, rate-limit error and retry, theme kept after reload.
+
+The tests never call football-data.org: `/api` answers come from recorded fixtures (`cypress/fixtures/`, shared with the component tests), so they need no API key and can't hit the rate limit. With `vercel dev` already running (Vite refuses a second dev server for the same project), run Cypress against it instead: `npx cypress run --config baseUrl=http://localhost:3000`.
+
+CI (GitHub Actions) runs the typecheck, lint, Vitest and the build, plus Cypress in a separate job, on every pull request.
 
 ## Project structure
 

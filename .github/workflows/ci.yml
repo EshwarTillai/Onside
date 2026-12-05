@@ -19,9 +19,44 @@ jobs:
 
         - name: Install dependencies
           run: npm ci
+          env:
+            CYPRESS_INSTALL_BINARY: 0 # Cypress runs in the e2e job only
 
         - name: Typecheck
           run: npx tsc -b
 
         - name: Lint
           run: npm run lint
+
+        - name: Unit and component tests
+          run: npm test
+
+        - name: Build
+          run: npm run build
+
+    e2e:
+      runs-on: ubuntu-latest
+      steps:
+        - name: Checkout code
+          uses: actions/checkout@v4
+
+        - name: Setup Node
+          uses: actions/setup-node@v4
+          with:
+            node-version: 22
+            cache: npm
+
+        # Installs the dependencies (and the Cypress binary), starts the Vite dev server and runs the specs.
+        # The /api routes are stubbed with cypress/fixtures: no API key needed
+        - name: Cypress
+          uses: cypress-io/github-action@v6
+          with:
+            start: npm run dev
+            wait-on: http://localhost:5173
+
+        - name: Upload screenshots of failed tests
+          if: failure()
+          uses: actions/upload-artifact@v4
+          with:
+            name: cypress-screenshots
+            path: cypress/screenshots

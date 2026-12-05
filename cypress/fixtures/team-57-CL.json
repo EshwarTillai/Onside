@@ -1,0 +1,274 @@
+{
+ "history": [
+  {
+   "id": 575333,
+   "utcDate": "2026-09-09T19:00:00Z",
+   "status": "FINISHED",
+   "matchday": 1,
+   "stage": "LEAGUE_STAGE",
+   "competition": {
+    "code": "CL",
+    "name": "UEFA Champions League"
+   },
+   "homeTeam": {
+    "id": 113,
+    "name": "SSC Napoli",
+    "shortName": "Napoli",
+    "tla": "NAP",
+    "crest": "https://crests.football-data.org/113.png"
+   },
+   "awayTeam": {
+    "id": 57,
+    "name": "Arsenal FC",
+    "shortName": "Arsenal",
+    "tla": "ARS",
+    "crest": "https://crests.football-data.org/57.png"
+   },
+   "score": {
+    "winner": "AWAY_TEAM",
+    "duration": "REGULAR",
+    "fullTime": {
+     "home": 0,
+     "away": 1
+    }
+   }
+  },
+  {
+   "id": 575346,
+   "utcDate": "2026-10-13T19:00:00Z",
+   "status": "FINISHED",
+   "matchday": 2,
+   "stage": "LEAGUE_STAGE",
+   "competition": {
+    "code": "CL",
+    "name": "UEFA Champions League"
+   },
+   "homeTeam": {
+    "id": 57,
+    "name": "Arsenal FC",
+    "shortName": "Arsenal",
+    "tla": "ARS",
+    "crest": "https://crests.football-data.org/57.png"
+   },
+   "awayTeam": {
+    "id": 521,
+    "name": "Lille OSC",
+    "shortName": "Lille",
+    "tla": "LIL",
+    "crest": "https://crests.football-data.org/521.png"
+   },
+   "score": {
+    "winner": "HOME_TEAM",
+    "duration": "REGULAR",
+    "fullTime": {
+     "home": 3,
+     "away": 0
+    }
+   }
+  },
+  {
+   "id": 575372,
+   "utcDate": "2026-10-21T19:00:00Z",
+   "status": "FINISHED",
+   "matchday": 3,
+   "stage": "LEAGUE_STAGE",
+   "competition": {
+    "code": "CL",
+    "name": "UEFA Champions League"
+   },
+   "homeTeam": {
+    "id": 5,
+    "name": "FC Bayern München",
+    "shortName": "Bayern",
+    "tla": "FCB",
+    "crest": "https://crests.football-data.org/5.png"
+   },
+   "awayTeam": {
+    "id": 57,
+    "name": "Arsenal FC",
+    "shortName": "Arsenal",
+    "tla": "ARS",
+    "crest": "https://crests.football-data.org/57.png"
+   },
+   "score": {
+    "winner": "DRAW",
+    "duration": "REGULAR",
+    "fullTime": {
+     "home": 2,
+     "away": 2
+    }
+   }
+  },
+  {
+   "id": 575389,
+   "utcDate": "2026-11-04T20:00:00Z",
+   "status": "FINISHED",
+   "matchday": 4,
+   "stage": "LEAGUE_STAGE",
+   "competition": {
+    "code": "CL",
+    "name": "UEFA Champions League"
+   },
+   "homeTeam": {
+    "id": 930,
+    "name": "SK Slavia Praha",
+    "shortName": "Slavia Praha",
+    "tla": "SLP",
+    "crest": "https://crests.football-data.org/930.png"
+   },
+   "awayTeam": {
+    "id": 57,
+    "name": "Arsenal FC",
+    "shortName": "Arsenal",
+    "tla": "ARS",
+    "crest": "https://crests.football-data.org/57.png"
+   },
+   "score": {
+    "winner": "AWAY_TEAM",
+    "duration": "REGULAR",
+    "fullTime": {
+     "home": 1,
+     "away": 2
+    }
+   }
+  },
+  {
+   "id": 575399,
+   "utcDate": "2026-11-24T20:00:00Z",
+   "status": "FINISHED",
+   "matchday": 5,
+   "stage": "LEAGUE_STAGE",
+   "competition": {
+    "code": "CL",
+    "name": "UEFA Champions League"
+   },
+   "homeTeam": {
+    "id": 57,
+    "name": "Arsenal FC",
+    "shortName": "Arsenal",
+    "tla": "ARS",
+    "crest": "https://crests.football-data.org/57.png"
+   },
+   "awayTeam": {
+    "id": 4,
+    "name": "Borussia Dortmund",
+    "shortName": "Dortmund",
+    "tla": "BVB",
+    "crest": "https://crests.football-data.org/4.png"
+   },
+   "score": {
+    "winner": "DRAW",
+    "duration": "REGULAR",
+    "fullTime": {
+     "home": 1,
+     "away": 1
+    }
+   }
+  }
+ ],
+ "fixtures": [
+  {
+   "id": 575280,
+   "utcDate": "2026-12-09T20:00:00Z",
+   "status": "TIMED",
+   "matchday": 6,
+   "stage": "LEAGUE_STAGE",
+   "competition": {
+    "code": "CL",
+    "name": "UEFA Champions League"
+   },
+   "homeTeam": {
+    "id": 57,
+    "name": "Arsenal FC",
+    "shortName": "Arsenal",
+    "tla": "ARS",
+    "crest": "https://crests.football-data.org/57.png"
+   },
+   "awayTeam": {
+    "id": 86,
+    "name": "Real Madrid CF",
+    "shortName": "Real Madrid",
+    "tla": "RMA",
+    "crest": "https://crests.football-data.org/86.png"
+   },
+   "score": {
+    "winner": null,
+    "duration": "REGULAR",
+    "fullTime": {
+     "home": null,
+     "away": null
+    }
+   }
+  },
+  {
+   "id": 575297,
+   "utcDate": "2027-01-20T20:00:00Z",
+   "status": "TIMED",
+   "matchday": 7,
+   "stage": "LEAGUE_STAGE",
+   "competition": {
+    "code": "CL",
+    "name": "UEFA Champions League"
+   },
+   "homeTeam": {
+    "id": 90,
+    "name": "Real Betis Balompié",
+    "shortName": "Real Betis",
+    "tla": "BET",
+    "crest": "https://crests.football-data.org/90.png"
+   },
+   "awayTeam": {
+    "id": 57,
+    "name": "Arsenal FC",
+    "shortName": "Arsenal",
+    "tla": "ARS",
+    "crest": "https://crests.football-data.org/57.png"
+   },
+   "score": {
+    "winner": null,
+    "duration": "REGULAR",
+    "fullTime": {
+     "home": null,
+     "away": null
+    }
+   }
+  },
+  {
+   "id": 575298,
+   "utcDate": "2027-01-27T20:00:00Z",
+   "status": "TIMED",
+   "matchday": 8,
+   "stage": "LEAGUE_STAGE",
+   "competition": {
+    "code": "CL",
+    "name": "UEFA Champions League"
+   },
+   "homeTeam": {
+    "id": 57,
+    "name": "Arsenal FC",
+    "shortName": "Arsenal",
+    "tla": "ARS",
+    "crest": "https://crests.football-data.org/57.png"
+   },
+   "awayTeam": {
+    "id": 10233,
+    "name": "Sabah FK",
+    "shortName": "Sabah FK",
+    "tla": "SAB",
+    "crest": "https://crests.football-data.org/10233.png"
+   },
+   "score": {
+    "winner": null,
+    "duration": "REGULAR",
+    "fullTime": {
+     "home": null,
+     "away": null
+    }
+   }
+  }
+ ],
+ "competitions": [
+  "PL",
+  "CL"
+ ]
+}
