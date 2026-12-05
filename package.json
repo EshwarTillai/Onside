@@ -10,9 +10,10 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "start-server-and-test dev http://localhost:5173 cy:run",
+    "test:e2e": "start-server-and-test dev:e2e http://127.0.0.1:5173 cy:run",
     "cy:run": "cypress run",
-    "cy:open": "cypress open"
+    "cy:open": "cypress open",
+    "dev:e2e": "vite --host 127.0.0.1 --port 5173 --strictPort"
   },
   "dependencies": {
     "@tanstack/react-router": "^1.170.18",

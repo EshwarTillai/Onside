@@ -92,7 +92,7 @@ Requirements: Node.js 22+ and the [Vercel CLI](https://vercel.com/docs/cli) (`np
 | `npm run lint` | Lint with oxlint |
 | `npm test` | Unit and component tests (Vitest) |
 | `npm run test:watch` | Vitest in watch mode |
-| `npm run test:e2e` | Starts the Vite dev server and runs the Cypress end-to-end tests |
+| `npm run test:e2e` | Starts the Vite dev server (`npm run dev:e2e`) and runs the Cypress end-to-end tests |
 | `npm run cy:open` | Opens the Cypress app (dev server already running) |
 | `npm run preview` | Preview the production build (no `/api`) |
 
