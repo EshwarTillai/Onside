@@ -1,0 +1,4 @@
+# Line endings: LF in the repository and in the working tree, whatever the OS.
+# Generated files (src/routeTree.gen.ts) are written with LF and no longer show as modified on Windows.
+* text=auto eol=lf
+*.png binary

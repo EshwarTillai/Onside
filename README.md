@@ -59,7 +59,7 @@ React SPA  →  /api/standings?competition=PL      →  football-data.org
 - `api/team-matches.ts`: a team's matches in one competition, split server-side into `history` (finished) and `fixtures` (upcoming), plus the list of supported competitions the team plays this season (used for the league / Champions League switch).
 - Both routes validate the competition code against the supported list (`api/_competitions.ts`).
 
-The free tier allows **10 requests per minute**. A standings page costs one request, a team page two (the competition's standings, plus the team's whole season in a single call), which keeps normal use well under the limit.
+The free tier allows **10 requests per minute**. A standings page costs one request, a team page two (the competition's standings, plus the team's whole season in a single call), which keeps normal use well under the limit. Successful API answers are cached by Vercel's CDN for 60 s (then served stale while they refresh, `api/_http.ts`), so visitors share the same requests, and the router keeps loader data fresh for a minute, so going back to a page doesn't refetch it.
 
 More details and the reasoning behind these choices are in [`.nexus/architecture.md`](.nexus/architecture.md).
 
