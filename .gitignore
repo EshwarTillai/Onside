@@ -30,3 +30,8 @@ dist-ssr
 
 # TanStack Router plugin temp files
 .tanstack/
+
+# Cypress outputs
+cypress/screenshots
+cypress/videos
+cypress/downloads
