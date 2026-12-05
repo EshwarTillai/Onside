@@ -1,25 +1,10 @@
-import type { Match, Team, TeamMatchesResponse } from "../../types/utils"
+import type { Team, TeamMatchesResponse } from "../../types/utils"
+import { fromTeamSide, RESULT_LABEL } from "../../utils/matches"
+import TeamCharts from "../TeamCharts/TeamCharts"
 import './TeamView.css'
-
-type Result = 'W' | 'D' | 'L'
-
-const RESULT_LABEL: Record<Result, string> = { W: 'Win', D: 'Draw', L: 'Loss' }
 
 const dateFormat = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
 const timeFormat = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit' })
-
-// Everything a row needs, seen from the selected team's side
-function fromTeamSide(match: Match, teamId: number) {
-    const isHome = match.homeTeam.id === teamId
-    const opponent = isHome ? match.awayTeam : match.homeTeam
-    const goalsFor = isHome ? match.score.fullTime.home : match.score.fullTime.away
-    const goalsAgainst = isHome ? match.score.fullTime.away : match.score.fullTime.home
-    let result: Result | null = null
-    if (goalsFor !== null && goalsAgainst !== null) {
-        result = goalsFor > goalsAgainst ? 'W' : goalsFor < goalsAgainst ? 'L' : 'D'
-    }
-    return { isHome, opponent, goalsFor, goalsAgainst, result }
-}
 
 function OpponentCell({ opponent }: { opponent: Team }) {
     return (
@@ -41,6 +26,13 @@ export default function TeamView({ teamId, team, matches }: { teamId: number, te
                 {team && <img aria-hidden="true" alt="" className="team-crest" src={team.crest} />}
                 <h1>{team?.name ?? `Team ${teamId}`}</h1>
             </header>
+
+            <TeamCharts
+                teamId={teamId}
+                teamName={team?.name ?? `Team ${teamId}`}
+                history={matches.history}
+                seasonLength={matches.history.length + matches.fixtures.length}
+            />
 
             <section aria-labelledby="results-title">
                 <h2 id="results-title">Results</h2>
