@@ -1,5 +1,5 @@
 import type { Team, TeamMatchesResponse } from "../../types/utils"
-import { fromTeamSide, RESULT_LABEL } from "../../utils/matches"
+import { fromTeamSide, isPointsMatch, RESULT_LABEL } from "../../utils/matches"
 import TeamCharts from "../TeamCharts/TeamCharts"
 import './TeamView.css'
 
@@ -31,7 +31,7 @@ export default function TeamView({ teamId, team, matches }: { teamId: number, te
                 teamId={teamId}
                 teamName={team?.name ?? `Team ${teamId}`}
                 history={matches.history}
-                seasonLength={matches.history.length + matches.fixtures.length}
+                seasonLength={[...matches.history, ...matches.fixtures].filter(isPointsMatch).length}
             />
 
             <section aria-labelledby="results-title">
@@ -52,7 +52,7 @@ export default function TeamView({ teamId, team, matches }: { teamId: number, te
                             </thead>
                             <tbody>
                                 {history.map(match => {
-                                    const { isHome, opponent, goalsFor, goalsAgainst, result } = fromTeamSide(match, teamId)
+                                    const { isHome, opponent, goalsFor, goalsAgainst, result, onPenalties } = fromTeamSide(match, teamId)
                                     return (
                                         <tr key={match.id}>
                                             <td><time dateTime={match.utcDate}>{dateFormat.format(new Date(match.utcDate))}</time></td>
@@ -60,7 +60,7 @@ export default function TeamView({ teamId, team, matches }: { teamId: number, te
                                             <OpponentCell opponent={opponent} />
                                             <td className="score">{goalsFor ?? '-'} – {goalsAgainst ?? '-'}</td>
                                             <td>
-                                                {result && <abbr className={`result-badge result-${result}`} title={RESULT_LABEL[result]}>{result}</abbr>}
+                                                {result && <abbr className={`result-badge result-${result}`} title={`${RESULT_LABEL[result]}${onPenalties ? ' on penalties' : ''}`}>{result}{onPenalties ? ' (pens)' : ''}</abbr>}
                                             </td>
                                         </tr>
                                     )

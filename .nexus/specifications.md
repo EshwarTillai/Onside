@@ -8,7 +8,9 @@ Explore the 5 major European leagues (standings, team history and fixtures) with
 
 ## Competitions covered
 
-Ligue 1, Premier League, La Liga, Bundesliga, Serie A — all 5 are included in the API's free tier (permanent access, confirmed via the official docs).
+Ligue 1, Premier League, La Liga, Bundesliga, Serie A, and the UEFA Champions League — all 6 are included in the API's free tier (permanent access, confirmed via the official docs). The Europa League is not (403 on the free tier).
+
+Champions League specifics: one 36-team league-phase table (zones: 1–8 round of 16, 9–24 knockout play-offs, 25–36 eliminated); the points chart only counts league-phase matches; knockout matches appear in the team's results (penalty shoot-outs shown as W/L).
 
 ## Features (MVP)
 
@@ -27,7 +29,7 @@ Ligue 1, Premier League, La Liga, Bundesliga, Serie A — all 5 are included in 
 ## Explicit non-goals
 
 - User auth / favorites.
-- Any competition beyond the 5 planned ones.
+- Any competition beyond the 6 planned ones (Europa League would need a paid API plan).
 - Individual player stats (not available on the API's free tier — scorers, cards, lineups are paid-tier only).
 
 ## Cross-cutting constraints

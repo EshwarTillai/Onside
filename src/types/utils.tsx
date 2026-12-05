@@ -40,11 +40,13 @@ export interface Match {
   id: number,
   utcDate: string,
   status: string,
-  matchday: number,
+  matchday: number | null,
+  stage: string,
   homeTeam: Team,
   awayTeam: Team,
   score: {
     winner: "HOME_TEAM" | "AWAY_TEAM" | "DRAW" | null,
+    duration: "REGULAR" | "EXTRA_TIME" | "PENALTY_SHOOTOUT",
     fullTime: {
       home: number | null,
       away: number | null

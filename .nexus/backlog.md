@@ -11,6 +11,7 @@
 ## MVP
 - [x] `/api` proxy route(s) to football-data.org.
 - [x] Home: list of the 5 competitions.
+- [x] Champions League: home card, 36-team league-phase table with its own zones, team view and chart (league phase only).
 - [x] Breadcrumb navigation (Home › Competition › Team).
 - [x] Competition view: standings table, sortable columns.
 - [x] Competition view: search/filter by team name (debounced).

@@ -24,7 +24,7 @@ function ChartTooltip({ active, payload }: TooltipContentProps<ValueType, NameTy
     return (
         <div className="chart-tooltip">
             <p className="chart-tooltip-title">
-                Matchday {stat.matchday} · {dateFormat.format(new Date(stat.date))}
+                {stat.matchday !== null && `Matchday ${stat.matchday} · `}{dateFormat.format(new Date(stat.date))}
             </p>
             <p className="chart-tooltip-match">
                 {stat.isHome ? 'vs' : '@'} {stat.opponent} · {stat.goalsFor}–{stat.goalsAgainst} ({RESULT_LABEL[stat.result]})
