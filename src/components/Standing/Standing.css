@@ -293,3 +293,65 @@ span {
     text-align: left;
   }
 }
+
+/* Leagues: podium on the left, the rest of the table on the right */
+.standing-layout {
+  display: grid;
+  grid-template-columns: minmax(440px, 2fr) 5fr;
+  align-items: start;
+  gap: 24px;
+  padding: 12px 16px;
+}
+.standing-layout .podium {
+  position: sticky;
+  top: 16px;
+  padding-top: 59px; /* lines the podium up with the table, below the search field */
+}
+.standing-layout .standing-container {
+  padding: 0;
+  min-width: 0;
+  /* Fades in while the podium steps rise (see Podium.css).
+     On the whole block, not per row: rows remount on search and would fade again */
+  animation: standing-fade-in 0.6s ease-out 0.2s backwards;
+}
+@keyframes standing-fade-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .standing-layout .standing-container { animation: none; }
+}
+.standing-layout .searchInput {
+  width: 50%;
+}
+@media (max-width: 900px) {
+  .standing-layout {
+    grid-template-columns: 1fr;
+  }
+  .standing-layout .podium {
+    position: static;
+    padding-top: 0;
+    max-width: 520px;
+    width: 100%;
+    margin: 0 auto;
+  }
+}
+@media (max-width: 540px) {
+  .standing-layout {
+    padding: 10px 8px;
+    gap: 16px;
+  }
+  .standing-layout .searchInput {
+    width: 100%;
+  }
+}
+
+/* Search results appear one row after the other (from row 13 on, all together) */
+.rows-reveal tr {
+  animation: row-reveal 0.3s ease-out calc(var(--row, 0) * 40ms) backwards;
+}
+@keyframes row-reveal {
+  from { opacity: 0; transform: translateX(-10px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rows-reveal tr { animation: none; }
+}
