@@ -145,14 +145,6 @@
 .zone-swatch.zone-playoff { background: var(--zone-playoff); }
 .zone-swatch.zone-out { background: var(--zone-out); }
 
-/* Loading / error text near the table */
-span {
-  display: block;
-  font-family: 'Inter', system-ui, sans-serif;
-  color: var(--text-dim);
-  padding: 10px 4px;
-  font-size: 14px;
-}
 .teamLogo {
     width: 30px;
 }
