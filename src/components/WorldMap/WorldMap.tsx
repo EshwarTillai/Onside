@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { memo, useEffect, useRef, useState } from 'react'
 import type { MouseEvent } from 'react'
 import { Link, useNavigate, useRouter } from '@tanstack/react-router'
 import { geoEqualEarth, geoPath } from 'd3-geo'
@@ -103,6 +103,30 @@ const CL_BADGE_SMALL_SCREEN = toPoint(CHAMPIONS_LEAGUE.logoAtSmallScreen)
 
 const easeInOutCubic = (t: number) => t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2
 
+// The ~200 countries that can't be clicked, and the glow around Europe. Memoized: hovering a league
+// re-renders the map, but this layer only depends on the visible width (desktop or mobile frame).
+// Its hover looks (blue Europe, glow) come from CSS classes on the map's root element.
+const MapBackground = memo(function MapBackground({ visibleWidth }: { visibleWidth: number }) {
+    return (
+        <>
+            <defs>
+                {/* Blur in map units: scaled on the visible width so the glow looks the same on desktop and mobile */}
+                <filter id='europe-glow' x='-20%' y='-20%' width='140%' height='140%'>
+                    <feGaussianBlur stdDeviation={visibleWidth * 0.012} />
+                </filter>
+            </defs>
+            {/* Under the countries: only its blurred edge shows, as a halo around Europe */}
+            <path className='map-europe-glow' d={UEFA_OUTLINE} filter='url(#europe-glow)' aria-hidden='true' />
+
+            <g aria-hidden='true'>
+                {BACKGROUND.map(country => (
+                    <path key={country.id} className={`map-country${country.uefa ? ' map-country--uefa' : ''}`} d={country.d} />
+                ))}
+            </g>
+        </>
+    )
+})
+
 // ---- Component ----
 
 export default function WorldMap() {
@@ -179,20 +203,7 @@ export default function WorldMap() {
                 role='group'
                 aria-label='Map of Europe: pick a competition'
             >
-                <defs>
-                    {/* Blur in map units: scaled on the visible width so the glow looks the same on desktop and mobile */}
-                    <filter id='europe-glow' x='-20%' y='-20%' width='140%' height='140%'>
-                        <feGaussianBlur stdDeviation={baseBox[2] * 0.012} />
-                    </filter>
-                </defs>
-                {/* Under the countries: only its blurred edge shows, as a halo around Europe */}
-                <path className='map-europe-glow' d={UEFA_OUTLINE} filter='url(#europe-glow)' aria-hidden='true' />
-
-                <g aria-hidden='true'>
-                    {BACKGROUND.map(country => (
-                        <path key={country.id} className={`map-country${country.uefa ? ' map-country--uefa' : ''}`} d={country.d} />
-                    ))}
-                </g>
+                <MapBackground visibleWidth={baseBox[2]} />
 
                 {LEAGUE_ENTRIES.map(entry => {
                     const { badge } = entry
