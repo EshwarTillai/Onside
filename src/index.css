@@ -30,6 +30,10 @@ body {
   --map-league: color-mix(in srgb, var(--accent-color) 55%, var(--bg));
   /* Champions League blue: UEFA countries light up with it when its crest is hovered */
   --cl-blue: #2347c5;
+  /* Result badges (white text, same in both themes) and the light disc behind crests */
+  --result-draw: #6b7280;
+  --result-loss: #c22f35;
+  --crest-bg: rgb(249, 252, 252);
   }
 
   [data-theme="dark"] {
