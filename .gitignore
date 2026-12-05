@@ -27,3 +27,6 @@ dist-ssr
 *.sln
 *.sw?
 .vercel
+
+# TanStack Router plugin temp files
+.tanstack/

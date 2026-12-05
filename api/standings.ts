@@ -1,33 +1,24 @@
 import { isSupportedCompetition } from "./_competitions.js";
-export const config = {
-    runtime: "edge",  
-};
-export default async function  handler(request:Request):Promise<Response> {
-    const {searchParams} = new URL(request.url, "http://localhost")
-    const competition = searchParams.get("competition")
-    const base_url = "https://api.football-data.org"
-    if(!isSupportedCompetition(competition)){
-        return (new Response(JSON.stringify({error: "The given championship does not exist" }), {status: 404,  headers: { "Content-Type": "application/json" }} ))
+import { json } from "./_http.js";
 
+const BASE_URL = "https://api.football-data.org"
+
+// Web-standard handler on the default Node.js runtime (the Edge runtime is deprecated on Vercel)
+export async function GET(request: Request): Promise<Response> {
+    const { searchParams } = new URL(request.url, "http://localhost")
+    const competition = searchParams.get("competition")
+    if (!isSupportedCompetition(competition)) {
+        return json({ error: "The given championship does not exist" }, { status: 404 })
     }
     try {
-        const response  = await fetch(`${base_url}/v4/competitions/${competition}/standings`,
-            {
-                headers: {
-                    "X-Auth-Token": process.env.FOOTBALL_DATA_API_KEY ?? "",
-                },
-            }
-        );
-        if(!response.ok) {
-            return (new Response(JSON.stringify({error: `Error with the status: ${response.status}`}), {status: response.status,  headers: { "Content-Type": "application/json" }}  ))
-        }else{
-            const result = await response.json()
-            return (new Response(JSON.stringify(result), {headers: { "Content-Type": "application/json"} }))
-        }   
+        const response = await fetch(`${BASE_URL}/v4/competitions/${competition}/standings`, {
+            headers: { "X-Auth-Token": process.env.FOOTBALL_DATA_API_KEY ?? "" },
+        })
+        if (!response.ok) {
+            return json({ error: `Error with the status: ${response.status}` }, { status: response.status })
+        }
+        return json(await response.json(), { cache: true })
+    } catch (error) {
+        return json({ error: `An error occured: ${error}` }, { status: 500 })
     }
-    catch (error){
-        return (new Response(JSON.stringify({error: `An error occured: ${error}`}), {status: 500,  headers: { "Content-Type": "application/json" }} ))
-
-    }
-    
 }
