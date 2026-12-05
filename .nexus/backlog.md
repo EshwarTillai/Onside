@@ -11,8 +11,9 @@
 ## MVP
 - [x] `/api` proxy route(s) to football-data.org.
 - [x] Home: list of the 5 competitions.
-- [ ] Competition view: standings table, sortable columns.
-- [ ] Competition view: search/filter by team name (debounced).
+- [x] Breadcrumb navigation (Home › Competition › Team).
+- [x] Competition view: standings table, sortable columns.
+- [x] Competition view: search/filter by team name (debounced).
 - [ ] Team view: full season history (score, opponent, date, home/away).
 - [ ] Team view: upcoming fixtures.
 - [ ] Team view: cumulative points chart (Recharts).

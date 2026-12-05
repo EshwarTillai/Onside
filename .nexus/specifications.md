@@ -39,4 +39,4 @@ Ligue 1, Premier League, La Liga, Bundesliga, Serie A — all 5 are included in 
 
 ## Design
 
-Mockups made with Stitch AI upfront — component code is hand-written from those mockups, not generated.
+Mockups made with Stitch AI upfront; components are built from those mockups.
