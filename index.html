@@ -6,11 +6,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Both families in one request (no @import in the CSS, which would delay the first paint) -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <title>onside</title>
+    <title>Onside · European football standings and stats</title>
+    <meta name="description" content="Standings, results, upcoming fixtures and season charts for the Premier League, La Liga, Serie A, Bundesliga, Ligue 1 and the Champions League." />
+    <meta name="theme-color" content="#1b1c1d" />
+    <!-- Link previews (LinkedIn, Slack, messages). og:image and og:url need the deployed address: added at deployment -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Onside" />
+    <meta property="og:title" content="Onside · European football standings and stats" />
+    <meta property="og:description" content="Standings, results, upcoming fixtures and season charts for Europe's top competitions. A personal project by eshwar-dev.fr." />
+    <meta name="twitter:card" content="summary_large_image" />
     <script>
       // Apply the saved (or system) theme before first paint to avoid a light flash on reload.
       // Keep in sync with getInitialTheme() in src/context/ThemeProvider.tsx

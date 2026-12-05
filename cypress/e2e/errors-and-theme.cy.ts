@@ -16,6 +16,16 @@ describe('Rate limit error', () => {
     })
 })
 
+describe('Not found page', () => {
+    it('leads back to the map from an unknown competition', () => {
+        cy.visit('/competition/XYZ')
+        cy.contains('h2', 'Page not found')
+        cy.contains('a', 'Back to the map').click()
+        cy.location('pathname').should('eq', '/')
+        cy.contains('h1', 'Major Competitions')
+    })
+})
+
 describe('Theme', () => {
     it('remembers the chosen theme after a reload', () => {
         cy.visit('/', { onBeforeLoad: win => win.localStorage.setItem('onside-theme', 'dark') })

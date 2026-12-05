@@ -31,6 +31,7 @@
 }
 
 .retry-button {
+    text-decoration: none; /* also used on the "Back to the map" link */
     display: inline-flex;
     align-items: center;
     gap: 8px;

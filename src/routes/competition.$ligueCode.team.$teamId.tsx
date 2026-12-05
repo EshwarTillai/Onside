@@ -1,11 +1,15 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, notFound } from '@tanstack/react-router'
 import TeamView from '../components/TeamView/TeamView'
-import StandingError from '../components/Standing/StandingError'
+import RouteError from '../components/RouteError/RouteError'
 import { ApiError } from '../utils/apiError'
 import type { Team, TeamMatchesResponse } from '../types/utils'
 
 export const Route = createFileRoute('/competition/$ligueCode/team/$teamId')({
   component: RouteComponent,
+  // A team id is a number: anything else is the 404 page, without calling the API
+  beforeLoad: ({ params }) => {
+    if (!/^\d+$/.test(params.teamId)) throw notFound()
+  },
   loader: async (args) => {
     const { teamId, ligueCode } = args.params
     const response = await fetch(`/api/team-matches?id=${teamId}&competition=${ligueCode}`)
@@ -25,7 +29,7 @@ export const Route = createFileRoute('/competition/$ligueCode/team/$teamId')({
       matches: result,
     }
   },
-  errorComponent: StandingError,
+  errorComponent: RouteError,
 })
 
 function RouteComponent() {
