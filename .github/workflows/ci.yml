@@ -46,13 +46,13 @@ jobs:
             node-version: 22
             cache: npm
 
-        # Installs the dependencies (and the Cypress binary), starts the Vite dev server and runs the specs.
+        # Installs the dependencies (and the Cypress binary), then runs npm run test:e2e: it starts the
+        # Vite dev server, waits for it and runs the specs (same command as locally).
         # The /api routes are stubbed with cypress/fixtures: no API key needed
         - name: Cypress
           uses: cypress-io/github-action@v6
           with:
-            start: npm run dev:e2e
-            wait-on: http://127.0.0.1:5173
+            command: npm run test:e2e
 
         - name: Upload screenshots of failed tests
           if: failure()
