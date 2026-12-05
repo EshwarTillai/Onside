@@ -35,3 +35,24 @@ export interface StandingsResponse {
         name:string
     }
 }
+
+export interface Match {
+  id: number,
+  utcDate: string,
+  status: string,
+  matchday: number,
+  homeTeam: Team,
+  awayTeam: Team,
+  score: {
+    winner: "HOME_TEAM" | "AWAY_TEAM" | "DRAW" | null,
+    fullTime: {
+      home: number | null,
+      away: number | null
+    }
+  }
+}
+
+export interface TeamMatchesResponse {
+  history: Match[],
+  fixtures: Match[]
+}
