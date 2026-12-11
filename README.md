@@ -2,7 +2,7 @@
 
 Football stats for Europe's top competitions: standings, team results, upcoming fixtures and season progression charts, built as an accessible, responsive, strictly typed React app.
 
-**Live demo:** coming soon (Vercel).
+**Live demo:** [onside-two.vercel.app](https://onside-two.vercel.app/)
 
 ![Home: interactive map of Europe, Champions League crest hovered](docs/screenshots/home.png)
 
@@ -130,4 +130,4 @@ src/
 
 ## Deployment
 
-Deployed on Vercel. In the Vercel project settings, add the environment variable `FOOTBALL_DATA_API_KEY` (never prefix it with `VITE_`, which would inline it into the client bundle).
+Deployed on Vercel at [onside-two.vercel.app](https://onside-two.vercel.app/), redeployed on every merge to `main`. In the Vercel project settings, add the environment variable `FOOTBALL_DATA_API_KEY` (never prefix it with `VITE_`, which would inline it into the client bundle).
