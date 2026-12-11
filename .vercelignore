@@ -1,3 +1,2 @@
 # Tests are not deployed (every file of api/ would otherwise become a function)
 api/_tests
-cypress
